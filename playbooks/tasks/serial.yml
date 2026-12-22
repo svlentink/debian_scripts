@@ -1,0 +1,46 @@
+- name: apt packages
+  ansible.builtin.apt:
+    update_cache: no
+    state: present
+    autoremove: true
+    autoclean: false
+    name:
+    - device-tree-compiler # dtc
+    - python3-pip
+    - libmodbus5
+    - mbpoll # mbpoll -m rtu -b 9600 -P even -s 1 -a 1 -r 1 -c 1 /dev/ttyS0
+
+- name: pip packages
+  ansible.builtin.pip:
+    break_system_packages: true
+    name:
+    - pymodbus
+    - pyserial
+
+# cat /proc/device-tree/aliases/serial0
+# ls -l /sys/class/tty/|grep uart
+
+- name: >
+    debug info;
+    used to create this ansible code
+    and will serve future debugging
+# twi is the named used on RadxaOS while Armbian calls it i2c
+  shell: |
+    mkdir -p /tmp/serial_debugging/tools
+    cd /tmp/serial_debugging/tools
+    ln -s `which dtc` dtc
+    mkdir -p /tmp/serial_debugging/background
+    cd /tmp/serial_debugging/background
+    dmesg|grep pinctrl > dmesg_pinctrl.log
+    ln -s /boot/armbianEnv.txt overlay_prefix.txt
+    dtc -I fs /sys/firmware/devicetree/base 2>/dev/null \
+      | grep -E '(i2c|twi|uart)[0-9] ='|sort|uniq \
+      > devicetree_addresses.list
+    grep -E '(i2c|twi|uart)[0-9]' \
+      /sys/kernel/debug/pinctrl/*/pinmux-functions \
+      > pinmux-function.list
+    
+
+
+
+

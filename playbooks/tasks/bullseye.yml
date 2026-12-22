@@ -1,0 +1,10 @@
+
+cat /etc/apt/sources.list.d/50-bullseye-security.list 
+#deb https://deb.debian.org/debian-security bullseye-security main contrib non-free
+deb https://archive.debian.org/debian-archive/debian-security bullseye-security main contrib non-free
+deb https://archive.debian.org/debian-security bullseye-security main contrib non-free
+
+apt clean
+rm -rf /var/lib/apt/lists/*
+apt update
+

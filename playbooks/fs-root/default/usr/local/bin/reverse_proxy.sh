@@ -23,3 +23,11 @@ exec runuser -u sshtunnel -- autossh -M 0 \
     -N \
     -i /home/$TUNNEL_USER/.ssh/id_rsa \
     $TUNNEL_USER@$TUNNEL_ADDRESS
+
+#   -R 8080:localhost:80
+# apt install socat && socat TCP-LISTEN:8889,bind=116.203.241.64,reuseaddr,fork TCP:127.0.0.1:8888
+# kubectl get nodes -o json|grep address
+#                "addresses": [
+#                        "address": "116.203.241.64",
+#                        "address": "main",
+

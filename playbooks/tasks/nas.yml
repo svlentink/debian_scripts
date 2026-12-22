@@ -16,3 +16,5 @@
 
 - name: modprobe
   ansible.builtin.command: modprobe exfat
+
+# https://cluster-policy.ds.uchicago.edu/advanced-topics/rsync-scp/#:~:text=Choosing%20Between%20scp%20and%20rsync,of%20files%2C%20or%20repeated%20transfers.
