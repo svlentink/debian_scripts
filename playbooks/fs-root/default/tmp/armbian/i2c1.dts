@@ -2,7 +2,7 @@
 /plugin/;
 
 &pio {
-    i2c4_pins_default: i2c1_default {
+    i2c1_pins_default: i2c1_default {
         drive-strength = <10>;
         bias-pull-up;
         /* The following 3 fields have been obtained from;
@@ -17,7 +17,7 @@
     };
 };
 
-&i2c4 {
+&i2c1 {
     pinctrl-names = "default", "sleep";
     pinctrl-0 = <&i2c1_pins_default>;
     pinctrl-1 = <&i2c1_pins_sleep>;
