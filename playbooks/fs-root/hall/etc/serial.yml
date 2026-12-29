@@ -1,0 +1,25 @@
+description: Radxa Cubie A5E
+overlays:
+  i2c:
+    #alternative_name: twi # radxa OS calls it twi instead of i2c, e.g. /sys/bus/i2c/devices/i2c-1/of_node -> ../../../../../firmware/devicetree/base/soc@3000000/twi1@2502400
+    buses:
+      1:
+        description: hall side
+        pinmux-pins:
+        - PB5
+        - PB4
+        #pinmux-function: twi1
+      4:
+        description: kitchen side
+        pinmux-pins:
+        - PI1
+        - PI0
+  uart:
+    buses:
+      0:
+        description: modbus energy meter
+        pinmux-pins:
+        - PB9
+        - PB10
+
+ 

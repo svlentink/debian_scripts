@@ -71,23 +71,23 @@ finally:
 
                  RS485 converter
                ┌─────────────────┐
-OR-WE-523      │                 │       Raspberry Pi
+OR-WE-523      │                 │    Raspberry Pi
                │                 │
 23 A ──────────┤ A               │
                │                 │
 24 B ──────────┤ B               │
                │                 │
-               │ GND ────────────┼──── Pi GND
+               │             GND ┼─── Pi GND
                │                 │
-               │ RXD ────────────┼──── Pi TXD  (GPIO14, pin 8)
+               │             RXD ┼─── Pi TXD  (GPIO14, pin 8)
                │                 │
-               │ TXD ────────────┼──── Pi RXD  (GPIO15, pin 10)
+               │             TXD ┼─── Pi RXD  (GPIO15, pin 10)
                │                 │
-               │ VCC ────────────┼──── Pi 3.3V
+               │             VCC ┼─── Pi 3.3V
                │                 │
                └─────────────────┘
 
-Pi ── short TTL ── RS485 converter ═══════════ A/B ═══════════ meter
+Pi ── short TTL ── RS485 converter ═══════════ A/B ═══════════ energy meter
                                       5 m
 
 

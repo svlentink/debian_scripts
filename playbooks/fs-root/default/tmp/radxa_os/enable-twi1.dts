@@ -1,9 +1,7 @@
 /dts-v1/;
 /plugin/;
-/*
-	compatible = "allwinner,sun55i-a523", "allwinner,sun55i-a527";
-*/
 
+/*
 / {
     metadata {
         title = "Enable TWI1";
@@ -13,13 +11,13 @@
         description = "Enable TWI1 on Radxa Cubie A5E.";
     };
 };
+*/
 
 &pio {
     i2c1_pins_default: i2c1_default {
         pins = "PB5", "PB4";
         function = "twi1";
         drive-strength = <10>;
-        twi_drv_used = <1>;
         bias-pull-up;
     };
     i2c1_pins_sleep: i2c1_sleep {
@@ -34,4 +32,5 @@
     pinctrl-1 = <&i2c1_pins_sleep>;
     clock-frequency = <20000>;
     status = "okay";
+    /*twi_drv_used = <1>; */ /*useful for display or other high throughput*/
 };

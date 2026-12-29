@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+&pio {
+    i2c4_pins_default: i2c1_default {
+        drive-strength = <10>;
+        bias-pull-up;
+        /* The following 3 fields have been obtained from;
+        https://docs.radxa.com/en/cubie/a5e/hardware-use/pin-gpio */
+        pins = "PB5", "PB4";
+        allwinner,pinmux = <2>;
+        function = "i2c1";
+    };
+    i2c1_pins_sleep: i2c1_sleep {
+        pins = "PB5", "PB4";
+        function = "gpio_in";
+    };
+};
+
+&i2c4 {
+    pinctrl-names = "default", "sleep";
+    pinctrl-0 = <&i2c1_pins_default>;
+    pinctrl-1 = <&i2c1_pins_sleep>;
+    clock-frequency = <20000>;
+    status = "okay";
+};
