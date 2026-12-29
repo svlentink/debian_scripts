@@ -13,6 +13,14 @@
     # therefor, you cannot rely on any of these two.
     ipv6_link_local: "fe80::ff:fe{{ location_double_digit }}:{{ device_id_double_digit }}" # ansible_host
     tunnel_port: "{{ location_double_digit }}{{ device_id_double_digit }}"
+    # the router has IP address 192.168.1.1 mask 255.255.255.0
+    # the DHCP range is 128-255
+    static_IP: "192.168.1.{{ device_id_double_digit }}/24"
+
+- name: prevent collision with router IP address
+  when: device_id_double_digit | int < 10
+  ansible.builtin.set_fact:
+    static_IP: "192.168.1.1{{ device_id_double_digit }}/24"
 
 - name: Set timezone
   become: true

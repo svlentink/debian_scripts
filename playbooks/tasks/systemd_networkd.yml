@@ -34,6 +34,14 @@
         [Link]
         MACAddress={{mac_address}}
 
+  - name: set static IP
+    ansible.builtin.blockinfile:
+      path: /etc/systemd/network/br0.network.d/static.conf
+      create: yes
+      block: |
+        [Network]
+        Address={{static_IP}}
+
   - name: Reload systemd if files were synchronized
     ansible.builtin.systemd_service:
       daemon_reload: yes
