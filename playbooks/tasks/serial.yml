@@ -9,6 +9,8 @@
     - python3-pip
     - libmodbus5
     - mbpoll
+    #- python3-smbus # FIXME this should be python3-smbus2, but Radxa OS uses an old debian
+    - i2c-tools
 
 - name: pip packages
   ansible.builtin.pip:
@@ -17,6 +19,8 @@
     - pymodbus
     - pyserial
     - pyyaml
+    - smbus2
+    #- i2cdev
 
 # cat /proc/device-tree/aliases/serial0
 

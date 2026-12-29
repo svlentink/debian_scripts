@@ -1,6 +1,6 @@
 # apt install -y rsync
 # ssh-copy-id radxa@192.168.1.173
-# ansible-playbook -i inventory.yml playbook.yml
+# ansible-playbook -i inventory.yml playbook.yml --limit roomC
 # ansible-playbook -i ../ansible/inventory.yml playbook.yml -e "ansible_user=radxa"   -e "ansible_ssh_private_key_file=~/.ssh/id_rsa"   --connection=ssh
 
 ---
@@ -20,5 +20,6 @@
   - include_tasks: tasks/reverse_proxy.yml
 
   - include_tasks: tasks/gpio.yml
+  - include_tasks: tasks/serial.yml
   #- include_tasks: tasks/nas.yml
 
