@@ -56,6 +56,16 @@
       line: 'LANG=en_CA.UTF-8'
       create: yes
 
+  - name: Remove Portuguese locale
+    community.general.locale_gen:
+      name: pt_PT.UTF-8
+      state: absent
+
+  - name: Set system default locale to en_CA.UTF-8
+    ansible.builtin.command:
+      cmd: update-locale LANG=en_CA.UTF-8 LANGUAGE=en_CA:en LC_ALL=en_CA.UTF-8
+    changed_when: true
+
   - name: Check if kubectl exists
     ansible.builtin.shell: command -v kubectl
     register: kubectl_check
