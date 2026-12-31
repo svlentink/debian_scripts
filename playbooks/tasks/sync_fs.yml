@@ -23,6 +23,7 @@
   ansible.posix.synchronize:
     src: ./fs-root/default/
     dest: /
+    delay_updates: false # without this, symlinks on the destination go wrong (e.g. /lib pointing to /usr/lib)
     rsync_opts: &rsync_opts
       - "--keep-dirlinks"
       - "--archive"
@@ -36,6 +37,7 @@
 # FIXME loop over [default, inventory_hostname]
 - name: rsync machine files
   become: yes
+  delay_updates: false
   ansible.posix.synchronize:
     src: "./fs-root/{{inventory_hostname}}/"
     dest: /
